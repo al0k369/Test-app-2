@@ -1,0 +1,6 @@
+{
+  "name": "RunTrack",
+  "description": "Performance GPS run telemetry, dark vector route tracing, multi-date workout logs, and Google Account cloud synchronization.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

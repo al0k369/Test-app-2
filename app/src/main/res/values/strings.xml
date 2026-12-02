@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">RunTrack</string>
+    <string name="sign_in_with_google">Sign in with Google</string>
+    <string name="start_run">START RUN</string>
+    <string name="pause_run">PAUSE</string>
+    <string name="resume_run">RESUME</string>
+    <string name="finish_run">FINISH RUN</string>
+    <string name="metric_distance">DISTANCE</string>
+    <string name="metric_duration">DURATION</string>
+    <string name="metric_current_speed">CURRENT SPEED</string>
+    <string name="metric_avg_speed">AVG SPEED</string>
+    <string name="metric_top_speed">TOP SPEED</string>
+    <string name="unit_km">km</string>
+    <string name="unit_kmh">km/h</string>
+    <string name="unit_hms">HH:MM:SS</string>
+    <string name="notification_channel_name">RunTrack Active Telemetry</string>
+    <string name="notification_title">RunTrack Recording</string>
+</resources>

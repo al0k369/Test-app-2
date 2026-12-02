@@ -1,0 +1,138 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated runner Google account profile metadata.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the authenticated Google user."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Runner display name from Google account."
+        },
+        "email": {
+          "type": "string",
+          "description": "Runner email address from Google account."
+        },
+        "avatarUrl": {
+          "type": "string",
+          "description": "Optional avatar photo URL."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of profile creation (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last profile update (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "email",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RunRecord": {
+      "title": "RunRecord",
+      "description": "Recorded GPS running workout session with telemetry metrics and route coordinates.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "dateString": {
+          "type": "string",
+          "description": "Immutable calendar date string in YYYY-MM-DD format derived from startTimeEpochMs."
+        },
+        "startTimeEpochMs": {
+          "type": "integer",
+          "description": "Workout start time in epoch milliseconds."
+        },
+        "endTimeEpochMs": {
+          "type": "integer",
+          "description": "Workout completion time in epoch milliseconds."
+        },
+        "durationSeconds": {
+          "type": "integer",
+          "description": "Active non-paused duration in seconds."
+        },
+        "distanceMeters": {
+          "type": "number",
+          "description": "Total cumulative geodesic distance in meters."
+        },
+        "avgSpeedKmh": {
+          "type": "number",
+          "description": "Average speed in km/h."
+        },
+        "topSpeedKmh": {
+          "type": "number",
+          "description": "Peak instantaneous valid speed in km/h."
+        },
+        "syncStatus": {
+          "type": "string",
+          "enum": [
+            "SYNCED",
+            "PENDING",
+            "SYNCING"
+          ],
+          "description": "Synchronization status of the run session."
+        },
+        "routePoints": {
+          "type": "array",
+          "description": "Ordered list of GPS route coordinate maps (latitude, longitude, altitude, speedKmh, timestampEpochMs)."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional runner workout notes."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the run was uploaded (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the run was last updated (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "dateString",
+        "startTimeEpochMs",
+        "endTimeEpochMs",
+        "durationSeconds",
+        "distanceMeters",
+        "avgSpeedKmh",
+        "topSpeedKmh",
+        "syncStatus",
+        "routePoints",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Authenticated user profile document isolated by Google UID."
+    },
+    "/users/{userId}/runs/{runId}": {
+      "schema": {
+        "$ref": "#/entities/RunRecord"
+      },
+      "description": "User-scoped historical GPS run telemetry records."
+    }
+  }
+}
